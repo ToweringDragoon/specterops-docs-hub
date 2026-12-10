@@ -1,0 +1,946 @@
+---
+title: "AWS_Role"
+description: "AWS IAM Role identity, collected properties, and AWS graph relationships."
+icon: "/images/extensions/aws/aws_role.svg"
+---
+
+<img noZoom src="/assets/enterprise-edition-pill-tag.svg" alt="Applies to BloodHound Enterprise only" />
+
+An IAM role that can be assumed by trusted principals via STS.
+
+## Identifier
+
+The node identifier is the resource ARN in `arn`.
+
+## Properties
+
+Types below describe collected values. `null` means the value can be unavailable; it does not make the AWS resource optional. Collection scope and API responses determine which metadata is available.
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `name` | `str` | Collector-generated name used to identify the resource in context. |
+| `displayname` | `str` | Resource label shown in the graph. |
+| `arn` | `str or null` | AWS Resource Name used as the node identifier. |
+| `account_id` | `str or null` | AWS account associated with the resource; nullable in the shared model. |
+| `region` | `str or null` | AWS region, or `global` for resources without a regional scope. |
+| `environmentid` | `str` | Account root ARN identifying the OpenGraph environment. |
+| `role_name` | `str` | Native IAM role name. |
+| `role_id` | `str` | Native IAM role identifier. |
+| `path` | `str` | IAM path assigned to the role. |
+| `description` | `str or null` | Role description. |
+| `assume_role_policy_document` | `str or null` | JSON-encoded role trust policy. |
+| `max_session_duration` | `int or null` | Maximum role session duration in seconds. |
+| `last_used_date` | `str or null` | Timestamp when the role was last used. |
+| `last_used_region` | `str or null` | AWS region in which the role was last used. |
+| `tags` | `list[str] or null` | IAM tags formatted as `key=value` strings. |
+| `permissions_boundary_arn` | `str or null` | ARN of the permissions boundary applied to the role. |
+| `inline_policies` | `list[str] or null` | Inline policy documents encoded as JSON strings on the principal. |
+
+## Diagram
+
+Solid arrows show traversable edges; dotted arrows show non-traversable edges. Each view shows the node in relation to the listed endpoint types.
+
+### Inbound edges (1)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Policy"]
+    p0_0 -.->|AWS_AttachedTo| n
+    p1_0["AWS_Role"]
+    p1_0 -->|AWS_CanAssumeRole| n
+    p1_1["AWS_User"]
+    p1_1 -->|AWS_CanAssumeRole| n
+    p2_0["AWS_EKSCluster"]
+    p2_0 -->|AWS_CanAssumeRoleViaIRSA| n
+    p3_0["AWS_EKSCluster"]
+    p3_0 -->|AWS_CanAssumeRoleViaPodIdentity| n
+    p4_0["AWS_SAMLProvider"]
+    p4_0 -->|AWS_CanAssumeRoleWithSAML| n
+    p5_0["AWS_OIDCProvider"]
+    p5_0 -->|AWS_CanAssumeRoleWithWebIdentity| n
+```
+
+### Inbound edges (2)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    p0_0 -.->|AWS_CanAttachRolePolicy| n
+    p0_1["AWS_User"]
+    p0_1 -.->|AWS_CanAttachRolePolicy| n
+    p1_0["AWS_Role"]
+    p1_0 -->|AWS_CanCreateEKSPodIdentityAssociation| n
+    p1_1["AWS_User"]
+    p1_1 -->|AWS_CanCreateEKSPodIdentityAssociation| n
+    p2_0["AWS_Role"]
+    p2_0 -->|AWS_CanCreateOIDCProviderAndAssumeRole| n
+    p2_1["AWS_User"]
+    p2_1 -->|AWS_CanCreateOIDCProviderAndAssumeRole| n
+    p3_0["AWS_Role"]
+    p3_0 -->|AWS_CanCreateSAMLProviderAndAssumeRole| n
+    p3_1["AWS_User"]
+    p3_1 -->|AWS_CanCreateSAMLProviderAndAssumeRole| n
+    p4_0["AWS_Role"]
+    p4_0 -.->|AWS_CanDeleteRole| n
+    p4_1["AWS_User"]
+    p4_1 -.->|AWS_CanDeleteRole| n
+    p5_0["AWS_Role"]
+    p5_0 -.->|AWS_CanDeleteRolePermissionsBoundary| n
+    p5_1["AWS_User"]
+    p5_1 -.->|AWS_CanDeleteRolePermissionsBoundary| n
+```
+
+### Inbound edges (3)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    p0_0 -.->|AWS_CanDeleteRolePolicy| n
+    p0_1["AWS_User"]
+    p0_1 -.->|AWS_CanDeleteRolePolicy| n
+    p1_0["AWS_Role"]
+    p1_0 -.->|AWS_CanDetachRolePolicy| n
+    p1_1["AWS_User"]
+    p1_1 -.->|AWS_CanDetachRolePolicy| n
+    p2_0["AWS_Role"]
+    p2_0 -.->|AWS_CanGetSessionToken| n
+    p3_0["AWS_Role"]
+    p3_0 -->|AWS_CanPassRoleToService| n
+    p3_1["AWS_User"]
+    p3_1 -->|AWS_CanPassRoleToService| n
+    p4_0["AWS_Role"]
+    p4_0 -.->|AWS_CanPassRoleViaCloudFormation| n
+    p4_1["AWS_User"]
+    p4_1 -.->|AWS_CanPassRoleViaCloudFormation| n
+    p5_0["AWS_Role"]
+    p5_0 -.->|AWS_CanPassRoleViaCloudFormationStackSet| n
+    p5_1["AWS_User"]
+    p5_1 -.->|AWS_CanPassRoleViaCloudFormationStackSet| n
+```
+
+### Inbound edges (4)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    p0_0 -.->|AWS_CanPassRoleViaCloudFormationStackSetUpdate| n
+    p0_1["AWS_User"]
+    p0_1 -.->|AWS_CanPassRoleViaCloudFormationStackSetUpdate| n
+    p1_0["AWS_Role"]
+    p1_0 -.->|AWS_CanPassRoleViaCloudFormationUpdate| n
+    p1_1["AWS_User"]
+    p1_1 -.->|AWS_CanPassRoleViaCloudFormationUpdate| n
+    p2_0["AWS_Role"]
+    p2_0 -.->|AWS_CanPassRoleViaEC2| n
+    p2_1["AWS_User"]
+    p2_1 -.->|AWS_CanPassRoleViaEC2| n
+    p3_0["AWS_Role"]
+    p3_0 -.->|AWS_CanPassRoleViaEC2Association| n
+    p3_1["AWS_User"]
+    p3_1 -.->|AWS_CanPassRoleViaEC2Association| n
+    p4_0["AWS_Role"]
+    p4_0 -.->|AWS_CanPassRoleViaEC2SpotInstances| n
+    p4_1["AWS_User"]
+    p4_1 -.->|AWS_CanPassRoleViaEC2SpotInstances| n
+    p5_0["AWS_Role"]
+    p5_0 -.->|AWS_CanPassRoleViaEKSNodeGroup| n
+    p5_1["AWS_User"]
+    p5_1 -.->|AWS_CanPassRoleViaEKSNodeGroup| n
+```
+
+### Inbound edges (5)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    p0_0 -.->|AWS_CanPassRoleViaLambda| n
+    p0_1["AWS_User"]
+    p0_1 -.->|AWS_CanPassRoleViaLambda| n
+    p1_0["AWS_Role"]
+    p1_0 -.->|AWS_CanPassRoleViaLambdaUpdate| n
+    p1_1["AWS_User"]
+    p1_1 -.->|AWS_CanPassRoleViaLambdaUpdate| n
+    p2_0["AWS_Role"]
+    p2_0 -.->|AWS_CanPassRoleViaSSMAssociation| n
+    p2_1["AWS_User"]
+    p2_1 -.->|AWS_CanPassRoleViaSSMAssociation| n
+    p3_0["AWS_Role"]
+    p3_0 -.->|AWS_CanPassRoleViaSSMAssociationExisting| n
+    p3_1["AWS_User"]
+    p3_1 -.->|AWS_CanPassRoleViaSSMAssociationExisting| n
+    p4_0["AWS_Role"]
+    p4_0 -.->|AWS_CanPassRoleViaSSMAutomation| n
+    p4_1["AWS_User"]
+    p4_1 -.->|AWS_CanPassRoleViaSSMAutomation| n
+    p5_0["AWS_Role"]
+    p5_0 -.->|AWS_CanPutRolePermissionsBoundary| n
+    p5_1["AWS_User"]
+    p5_1 -.->|AWS_CanPutRolePermissionsBoundary| n
+```
+
+### Inbound edges (6)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    p0_0 -.->|AWS_CanPutRolePolicy| n
+    p0_1["AWS_User"]
+    p0_1 -.->|AWS_CanPutRolePolicy| n
+    p1_0["AWS_Role"]
+    p1_0 -.->|AWS_CanUpdateAssumeRolePolicy| n
+    p1_1["AWS_User"]
+    p1_1 -.->|AWS_CanUpdateAssumeRolePolicy| n
+    p2_0["AWS_Role"]
+    p2_0 -->|AWS_CanUpdateAssumeRolePolicyAndAssume| n
+    p2_1["AWS_User"]
+    p2_1 -->|AWS_CanUpdateAssumeRolePolicyAndAssume| n
+    p3_0["AWS_Account"]
+    p3_0 -->|AWS_Contains| n
+    p4_0["AWS_EKSNodeGroup"]
+    p4_0 -->|AWS_NodeGroupHasRole| n
+    p5_0["AWS_CloudFormationStack"]
+    p5_0 -->|AWS_RunsAs| n
+    p5_1["AWS_EC2Instance"]
+    p5_1 -->|AWS_RunsAs| n
+    p5_2["AWS_LambdaFunction"]
+    p5_2 -->|AWS_RunsAs| n
+```
+
+### Inbound edges (7)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Account"]
+    p0_0 -.->|AWS_TrustedBy| n
+    p0_1["AWS_Role"]
+    p0_1 -.->|AWS_TrustedBy| n
+    p0_2["AWS_User"]
+    p0_2 -.->|AWS_TrustedBy| n
+    p1_0["AWS_Role"]
+    p1_0 -.->|AWS_Trusts| n
+```
+
+### Outbound edges (1)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_OIDCProvider"]
+    n -.->|AWS_CanAddClientIDToOIDCProvider| p0_0
+    p1_0["AWS_LambdaFunction"]
+    n -.->|AWS_CanAddLambdaPermission| p1_0
+    p2_0["AWS_Group"]
+    n -.->|AWS_CanAddUserToGroup| p2_0
+    p3_0["AWS_EC2Instance"]
+    n -.->|AWS_CanAssociateIAMInstanceProfile| p3_0
+    p4_0["AWS_Role"]
+    n -->|AWS_CanAssumeRole| p4_0
+    p5_0["AWS_Group"]
+    n -.->|AWS_CanAttachGroupPolicy| p5_0
+```
+
+### Outbound edges (2)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    n -.->|AWS_CanAttachRolePolicy| p0_0
+    p1_0["AWS_Account"]
+    n -.->|AWS_CanAttachRolePolicyWildcard| p1_0
+    p2_0["AWS_User"]
+    n -.->|AWS_CanAttachUserPolicy| p2_0
+    p3_0["AWS_User"]
+    n -->|AWS_CanCreateAccessKey| p3_0
+    p4_0["AWS_Account"]
+    n -->|AWS_CanCreateAndAccessAdminUser| p4_0
+    p5_0["AWS_EKSCluster"]
+    n -->|AWS_CanCreateAndAssociateEKSAccessEntry| p5_0
+```
+
+### Outbound edges (3)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Account"]
+    n -->|AWS_CanCreateAndAssumeAdminRole| p0_0
+    p1_0["AWS_Account"]
+    n -->|AWS_CanCreateAndPassAdminRole| p1_0
+    p2_0["AWS_Account"]
+    n -.->|AWS_CanCreateCloudFormationStack| p2_0
+    p3_0["AWS_Account"]
+    n -.->|AWS_CanCreateCloudFormationStackSet| p3_0
+    p4_0["AWS_Account"]
+    n -.->|AWS_CanCreateEKSNodegroup| p4_0
+    p5_0["AWS_Role"]
+    n -->|AWS_CanCreateEKSPodIdentityAssociation| p5_0
+```
+
+### Outbound edges (4)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Account"]
+    n -.->|AWS_CanCreateGroup| p0_0
+    p1_0["AWS_EC2Instance"]
+    n -.->|AWS_CanCreateImage| p1_0
+    p2_0["AWS_KMSKey"]
+    n -.->|AWS_CanCreateKMSGrant| p2_0
+    p3_0["AWS_LambdaFunction"]
+    n -.->|AWS_CanCreateLambdaEventSource| p3_0
+    p4_0["AWS_Account"]
+    n -.->|AWS_CanCreateLambdaFunction| p4_0
+    p5_0["AWS_User"]
+    n -->|AWS_CanCreateLoginProfile| p5_0
+```
+
+### Outbound edges (5)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Account"]
+    n -.->|AWS_CanCreateOIDCProvider| p0_0
+    p1_0["AWS_Role"]
+    n -->|AWS_CanCreateOIDCProviderAndAssumeRole| p1_0
+    p2_0["AWS_Policy"]
+    n -.->|AWS_CanCreatePolicyVersion| p2_0
+    p3_0["AWS_Account"]
+    n -.->|AWS_CanCreateRole| p3_0
+    p4_0["AWS_Account"]
+    n -.->|AWS_CanCreateSAMLProvider| p4_0
+    p5_0["AWS_Role"]
+    n -->|AWS_CanCreateSAMLProviderAndAssumeRole| p5_0
+```
+
+### Outbound edges (6)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Account"]
+    n -.->|AWS_CanCreateSSMAssociation| p0_0
+    p1_0["AWS_Account"]
+    n -.->|AWS_CanCreateSSMDocument| p1_0
+    p2_0["AWS_User"]
+    n -.->|AWS_CanCreateServiceSpecificCredential| p2_0
+    p3_0["AWS_EC2Instance"]
+    n -.->|AWS_CanCreateSnapshot| p3_0
+    p4_0["AWS_Account"]
+    n -.->|AWS_CanCreateUser| p4_0
+    p5_0["AWS_User"]
+    n -.->|AWS_CanCreateVirtualMFADevice| p5_0
+```
+
+### Outbound edges (7)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_User"]
+    n -.->|AWS_CanDeactivateMFADevice| p0_0
+    p1_0["AWS_KMSKey"]
+    n -.->|AWS_CanDecryptKMSKey| p1_0
+    p2_0["AWS_User"]
+    n -.->|AWS_CanDeleteAccessKey| p2_0
+    p3_0["AWS_S3Bucket"]
+    n -.->|AWS_CanDeleteBucket| p3_0
+    p4_0["AWS_S3Bucket"]
+    n -.->|AWS_CanDeleteBucketPolicy| p4_0
+    p5_0["AWS_Group"]
+    n -.->|AWS_CanDeleteGroup| p5_0
+```
+
+### Outbound edges (8)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Group"]
+    n -.->|AWS_CanDeleteGroupPolicy| p0_0
+    p1_0["AWS_LambdaFunction"]
+    n -.->|AWS_CanDeleteLambdaFunction| p1_0
+    p2_0["AWS_User"]
+    n -.->|AWS_CanDeleteLoginProfile| p2_0
+    p3_0["AWS_OIDCProvider"]
+    n -.->|AWS_CanDeleteOIDCProvider| p3_0
+    p4_0["AWS_S3Bucket"]
+    n -.->|AWS_CanDeleteObject| p4_0
+    p4_1["AWS_S3Object"]
+    n -.->|AWS_CanDeleteObject| p4_1
+    p5_0["AWS_SSMParameter"]
+    n -.->|AWS_CanDeleteParameter| p5_0
+```
+
+### Outbound edges (9)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    n -.->|AWS_CanDeleteRole| p0_0
+    p1_0["AWS_Role"]
+    n -.->|AWS_CanDeleteRolePermissionsBoundary| p1_0
+    p2_0["AWS_Role"]
+    n -.->|AWS_CanDeleteRolePolicy| p2_0
+    p3_0["AWS_SAMLProvider"]
+    n -.->|AWS_CanDeleteSAMLProvider| p3_0
+    p4_0["AWS_User"]
+    n -.->|AWS_CanDeleteSSHPublicKey| p4_0
+    p5_0["AWS_User"]
+    n -.->|AWS_CanDeleteServiceSpecificCredential| p5_0
+```
+
+### Outbound edges (10)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_User"]
+    n -.->|AWS_CanDeleteUser| p0_0
+    p1_0["AWS_User"]
+    n -.->|AWS_CanDeleteUserPermissionsBoundary| p1_0
+    p2_0["AWS_User"]
+    n -.->|AWS_CanDeleteUserPolicy| p2_0
+    p3_0["AWS_User"]
+    n -.->|AWS_CanDeleteVirtualMFADevice| p3_0
+    p4_0["AWS_Group"]
+    n -.->|AWS_CanDetachGroupPolicy| p4_0
+    p5_0["AWS_Role"]
+    n -.->|AWS_CanDetachRolePolicy| p5_0
+```
+
+### Outbound edges (11)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_User"]
+    n -.->|AWS_CanDetachUserPolicy| p0_0
+    p1_0["AWS_KMSKey"]
+    n -.->|AWS_CanDisableKMSKey| p1_0
+    p2_0["AWS_EC2Instance"]
+    n -.->|AWS_CanDisassociateIAMInstanceProfile| p2_0
+    p3_0["AWS_User"]
+    n -.->|AWS_CanEnableMFADevice| p3_0
+    p4_0["AWS_KMSKey"]
+    n -.->|AWS_CanEncryptKMSKey| p4_0
+    p5_0["AWS_CloudFormationStack"]
+    n -->|AWS_CanExecuteCloudFormationChangeSet| p5_0
+```
+
+### Outbound edges (12)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_KMSKey"]
+    n -.->|AWS_CanGenerateKMSDataKey| p0_0
+    p1_0["AWS_S3Bucket"]
+    n -.->|AWS_CanGetBucketACL| p1_0
+    p2_0["AWS_S3Bucket"]
+    n -.->|AWS_CanGetBucketPolicy| p2_0
+    p3_0["AWS_S3Bucket"]
+    n -.->|AWS_CanGetObject| p3_0
+    p3_1["AWS_S3Object"]
+    n -.->|AWS_CanGetObject| p3_1
+    p4_0["AWS_S3Bucket"]
+    n -.->|AWS_CanGetObjectACL| p4_0
+    p4_1["AWS_S3Object"]
+    n -.->|AWS_CanGetObjectACL| p4_1
+    p5_0["AWS_SSMParameter"]
+    n -->|AWS_CanGetSSMParameter| p5_0
+```
+
+### Outbound edges (13)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_EC2Instance"]
+    n -.->|AWS_CanGetPasswordData| p0_0
+    p1_0["AWS_Role"]
+    n -.->|AWS_CanGetSessionToken| p1_0
+    p2_0["AWS_LambdaFunction"]
+    n -.->|AWS_CanInvokeLambdaFunction| p2_0
+    p3_0["AWS_Account"]
+    n -.->|AWS_CanListAllMyBuckets| p3_0
+    p4_0["AWS_S3Bucket"]
+    n -.->|AWS_CanListBucket| p4_0
+    p5_0["AWS_Account"]
+    n -.->|AWS_CanListKMSKeys| p5_0
+```
+
+### Outbound edges (14)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_EC2Instance"]
+    n -->|AWS_CanModifyEC2InstanceAttribute| p0_0
+    p1_0["AWS_KMSKey"]
+    n -.->|AWS_CanModifyKMSKeyPolicy| p1_0
+    p2_0["AWS_Role"]
+    n -->|AWS_CanPassRoleToService| p2_0
+    p3_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaCloudFormation| p3_0
+    p4_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaCloudFormationStackSet| p4_0
+    p5_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaCloudFormationStackSetUpdate| p5_0
+```
+
+### Outbound edges (15)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaCloudFormationUpdate| p0_0
+    p1_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaEC2| p1_0
+    p2_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaEC2Association| p2_0
+    p3_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaEC2SpotInstances| p3_0
+    p4_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaEKSNodeGroup| p4_0
+    p5_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaLambda| p5_0
+```
+
+### Outbound edges (16)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaLambdaUpdate| p0_0
+    p1_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaSSMAssociation| p1_0
+    p2_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaSSMAssociationExisting| p2_0
+    p3_0["AWS_Role"]
+    n -.->|AWS_CanPassRoleViaSSMAutomation| p3_0
+    p4_0["AWS_Account"]
+    n -.->|AWS_CanPutAccountPublicAccessBlock| p4_0
+    p5_0["AWS_S3Bucket"]
+    n -.->|AWS_CanPutBucketACL| p5_0
+```
+
+### Outbound edges (17)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_S3Bucket"]
+    n -.->|AWS_CanPutBucketOwnershipControls| p0_0
+    p1_0["AWS_S3Bucket"]
+    n -.->|AWS_CanPutBucketPolicy| p1_0
+    p2_0["AWS_S3Bucket"]
+    n -.->|AWS_CanPutBucketPublicAccessBlock| p2_0
+    p3_0["AWS_Group"]
+    n -.->|AWS_CanPutGroupPolicy| p3_0
+    p4_0["AWS_S3Bucket"]
+    n -.->|AWS_CanPutObject| p4_0
+    p4_1["AWS_S3Object"]
+    n -.->|AWS_CanPutObject| p4_1
+    p5_0["AWS_S3Bucket"]
+    n -.->|AWS_CanPutObjectACL| p5_0
+    p5_1["AWS_S3Object"]
+    n -.->|AWS_CanPutObjectACL| p5_1
+```
+
+### Outbound edges (18)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_SSMParameter"]
+    n -.->|AWS_CanPutParameter| p0_0
+    p1_0["AWS_Role"]
+    n -.->|AWS_CanPutRolePermissionsBoundary| p1_0
+    p2_0["AWS_Role"]
+    n -.->|AWS_CanPutRolePolicy| p2_0
+    p3_0["AWS_Account"]
+    n -.->|AWS_CanPutRolePolicyWildcard| p3_0
+    p4_0["AWS_User"]
+    n -.->|AWS_CanPutUserPermissionsBoundary| p4_0
+    p5_0["AWS_User"]
+    n -.->|AWS_CanPutUserPolicy| p5_0
+```
+
+### Outbound edges (19)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_OIDCProvider"]
+    n -.->|AWS_CanRemoveClientIDFromOIDCProvider| p0_0
+    p1_0["AWS_LambdaFunction"]
+    n -.->|AWS_CanRemoveLambdaPermission| p1_0
+    p2_0["AWS_Group"]
+    n -.->|AWS_CanRemoveUserFromGroup| p2_0
+    p3_0["AWS_EC2Instance"]
+    n -.->|AWS_CanReplaceIAMInstanceProfileAssociation| p3_0
+    p4_0["AWS_Account"]
+    n -.->|AWS_CanRequestSpotInstances| p4_0
+    p5_0["AWS_User"]
+    n -.->|AWS_CanResetServiceSpecificCredential| p5_0
+```
+
+### Outbound edges (20)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_User"]
+    n -.->|AWS_CanResyncMFADevice| p0_0
+    p1_0["AWS_Account"]
+    n -.->|AWS_CanRunInstances| p1_0
+    p2_0["AWS_KMSKey"]
+    n -.->|AWS_CanScheduleKMSKeyDeletion| p2_0
+    p3_0["AWS_KMSKey"]
+    n -.->|AWS_CanSelfGrantKMSOps| p3_0
+    p4_0["AWS_Policy"]
+    n -.->|AWS_CanSetDefaultPolicyVersion| p4_0
+    p5_0["AWS_Account"]
+    n -.->|AWS_CanStartSSMAutomationExecution| p5_0
+```
+
+### Outbound edges (21)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_EC2Instance"]
+    n -.->|AWS_CanTerminateInstances| p0_0
+    p1_0["AWS_User"]
+    n -.->|AWS_CanUpdateAccessKey| p1_0
+    p2_0["AWS_Role"]
+    n -.->|AWS_CanUpdateAssumeRolePolicy| p2_0
+    p3_0["AWS_Role"]
+    n -->|AWS_CanUpdateAssumeRolePolicyAndAssume| p3_0
+    p4_0["AWS_CloudFormationStack"]
+    n -->|AWS_CanUpdateCloudFormationStack| p4_0
+    p5_0["AWS_CloudFormationStackSet"]
+    n -.->|AWS_CanUpdateCloudFormationStackSet| p5_0
+```
+
+### Outbound edges (22)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_LambdaFunction"]
+    n -->|AWS_CanUpdateLambdaCode| p0_0
+    p1_0["AWS_LambdaFunction"]
+    n -->|AWS_CanUpdateLambdaConfiguration| p1_0
+    p2_0["AWS_LambdaFunction"]
+    n -.->|AWS_CanUpdateLambdaURLConfig| p2_0
+    p3_0["AWS_User"]
+    n -->|AWS_CanUpdateLoginProfile| p3_0
+    p4_0["AWS_OIDCProvider"]
+    n -->|AWS_CanUpdateOIDCProviderThumbprint| p4_0
+    p5_0["AWS_Account"]
+    n -->|AWS_CanUpdateOtherPolicy| p5_0
+```
+
+### Outbound edges (23)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_SAMLProvider"]
+    n -->|AWS_CanUpdateSAMLProvider| p0_0
+    p1_0["AWS_User"]
+    n -.->|AWS_CanUpdateSSHPublicKey| p1_0
+    p2_0["AWS_Account"]
+    n -->|AWS_CanUpdateSelfPolicy| p2_0
+    p3_0["AWS_User"]
+    n -.->|AWS_CanUploadSSHPublicKey| p3_0
+    p4_0["AWS_EC2Instance"]
+    n -->|AWS_EC2CanVolumeSwap| p4_0
+    p5_0["AWS_Policy"]
+    n -.->|AWS_HasPolicy| p5_0
+```
+
+### Outbound edges (24)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_KMSKey"]
+    n -.->|AWS_KMSKeyAll| p0_0
+    p1_0["AWS_KMSKey"]
+    n -.->|AWS_KMSKeyRead| p1_0
+    p2_0["AWS_LambdaFunction"]
+    n -->|AWS_LambdaFunctionAll| p2_0
+    p3_0["AWS_LambdaFunction"]
+    n -->|AWS_LambdaFunctionWrite| p3_0
+    p4_0["AWS_S3Bucket"]
+    n -->|AWS_S3BucketAll| p4_0
+    p5_0["AWS_S3Bucket"]
+    n -.->|AWS_S3BucketRead| p5_0
+```
+
+### Outbound edges (25)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_S3Bucket"]
+    n -.->|AWS_S3BucketWrite| p0_0
+    p1_0["AWS_S3Bucket"]
+    n -.->|AWS_S3ObjectAll| p1_0
+    p1_1["AWS_S3Object"]
+    n -.->|AWS_S3ObjectAll| p1_1
+    p2_0["AWS_S3Bucket"]
+    n -.->|AWS_S3ObjectRead| p2_0
+    p2_1["AWS_S3Object"]
+    n -.->|AWS_S3ObjectRead| p2_1
+    p3_0["AWS_S3Bucket"]
+    n -.->|AWS_S3ObjectWrite| p3_0
+    p3_1["AWS_S3Object"]
+    n -.->|AWS_S3ObjectWrite| p3_1
+    p4_0["AWS_EC2Instance"]
+    n -->|AWS_SSMCanSendCommand| p4_0
+    p5_0["AWS_EC2Instance"]
+    n -->|AWS_SSMCanStartSession| p5_0
+```
+
+### Outbound edges (26)
+
+```mermaid
+graph LR
+    n["AWS_Role"]
+    p0_0["AWS_Role"]
+    n -.->|AWS_TrustedBy| p0_0
+    p1_0["AWS_Account"]
+    n -.->|AWS_Trusts| p1_0
+    p1_1["AWS_Role"]
+    n -.->|AWS_Trusts| p1_1
+    p1_2["AWS_User"]
+    n -.->|AWS_Trusts| p1_2
+    p2_0["AWS_OIDCProvider"]
+    n -.->|AWS_TrustsOIDCProvider| p2_0
+    p3_0["AWS_SAMLProvider"]
+    n -.->|AWS_TrustsSAMLProvider| p3_0
+```
+
+## Edges
+
+These tables cover relationships emitted for this kind by the AWS collector. Other extensions can define additional relationships.
+
+### Inbound Edges
+
+| Edge Type | Source Node Types | Traversable |
+| --- | --- | --- |
+| [AWS_AttachedTo](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_attachedto) | [AWS_Policy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_policy) | ❌ |
+| [AWS_CanAssumeRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canassumerole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanAssumeRoleViaIRSA](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canassumeroleviairsa) | [AWS_EKSCluster](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ekscluster) | ✅ |
+| [AWS_CanAssumeRoleViaPodIdentity](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canassumeroleviapodidentity) | [AWS_EKSCluster](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ekscluster) | ✅ |
+| [AWS_CanAssumeRoleWithSAML](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canassumerolewithsaml) | [AWS_SAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_samlprovider) | ✅ |
+| [AWS_CanAssumeRoleWithWebIdentity](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canassumerolewithwebidentity) | [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider) | ✅ |
+| [AWS_CanAttachRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canattachrolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanCreateEKSPodIdentityAssociation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateekspodidentityassociation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanCreateOIDCProviderAndAssumeRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateoidcproviderandassumerole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanCreateSAMLProviderAndAssumeRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatesamlproviderandassumerole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanDeleteRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleterole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteRolePermissionsBoundary](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleterolepermissionsboundary) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleterolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDetachRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candetachrolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanGetSessionToken](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetsessiontoken) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleToService](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroletoservice) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanPassRoleViaCloudFormation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaCloudFormationStackSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformationstackset) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaCloudFormationStackSetUpdate](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformationstacksetupdate) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaCloudFormationUpdate](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformationupdate) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaEC2](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaec2) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaEC2Association](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaec2association) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaEC2SpotInstances](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaec2spotinstances) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaEKSNodeGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaeksnodegroup) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaLambda](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassrolevialambda) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaLambdaUpdate](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassrolevialambdaupdate) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaSSMAssociation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviassmassociation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaSSMAssociationExisting](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviassmassociationexisting) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPassRoleViaSSMAutomation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviassmautomation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPutRolePermissionsBoundary](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputrolepermissionsboundary) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPutRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputrolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanUpdateAssumeRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateassumerolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanUpdateAssumeRolePolicyAndAssume](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateassumerolepolicyandassume) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_Contains](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_contains) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ✅ |
+| [AWS_NodeGroupHasRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_nodegrouphasrole) | [AWS_EKSNodeGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_eksnodegroup) | ✅ |
+| [AWS_RunsAs](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_runsas) | [AWS_CloudFormationStack](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstack), [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance), [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ✅ |
+| [AWS_TrustedBy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_trustedby) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account), [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_Trusts](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_trusts) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+
+### Outbound Edges
+
+| Edge Type | Destination Node Types | Traversable |
+| --- | --- | --- |
+| [AWS_CanAddClientIDToOIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canaddclientidtooidcprovider) | [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider) | ❌ |
+| [AWS_CanAddLambdaPermission](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canaddlambdapermission) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ❌ |
+| [AWS_CanAddUserToGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canaddusertogroup) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) | ❌ |
+| [AWS_CanAssociateIAMInstanceProfile](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canassociateiaminstanceprofile) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ❌ |
+| [AWS_CanAssumeRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canassumerole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ✅ |
+| [AWS_CanAttachGroupPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canattachgrouppolicy) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) | ❌ |
+| [AWS_CanAttachRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canattachrolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanAttachRolePolicyWildcard](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canattachrolepolicywildcard) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanAttachUserPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canattachuserpolicy) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanCreateAccessKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateaccesskey) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanCreateAndAccessAdminUser](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateandaccessadminuser) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ✅ |
+| [AWS_CanCreateAndAssociateEKSAccessEntry](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateandassociateeksaccessentry) | [AWS_EKSCluster](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ekscluster) | ✅ |
+| [AWS_CanCreateAndAssumeAdminRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateandassumeadminrole) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ✅ |
+| [AWS_CanCreateAndPassAdminRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateandpassadminrole) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ✅ |
+| [AWS_CanCreateCloudFormationStack](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatecloudformationstack) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateCloudFormationStackSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatecloudformationstackset) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateEKSNodegroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateeksnodegroup) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateEKSPodIdentityAssociation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateekspodidentityassociation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ✅ |
+| [AWS_CanCreateGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreategroup) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateImage](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateimage) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ❌ |
+| [AWS_CanCreateKMSGrant](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatekmsgrant) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanCreateLambdaEventSource](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatelambdaeventsource) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ❌ |
+| [AWS_CanCreateLambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatelambdafunction) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateLoginProfile](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateloginprofile) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanCreateOIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateoidcprovider) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateOIDCProviderAndAssumeRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateoidcproviderandassumerole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ✅ |
+| [AWS_CanCreatePolicyVersion](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatepolicyversion) | [AWS_Policy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_policy) | ❌ |
+| [AWS_CanCreateRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreaterole) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateSAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatesamlprovider) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateSAMLProviderAndAssumeRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatesamlproviderandassumerole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ✅ |
+| [AWS_CanCreateSSMAssociation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatessmassociation) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateSSMDocument](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatessmdocument) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateServiceSpecificCredential](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateservicespecificcredential) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanCreateSnapshot](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatesnapshot) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ❌ |
+| [AWS_CanCreateUser](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreateuser) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanCreateVirtualMFADevice](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cancreatevirtualmfadevice) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeactivateMFADevice](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeactivatemfadevice) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDecryptKMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candecryptkmskey) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanDeleteAccessKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteaccesskey) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteBucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletebucket) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanDeleteBucketPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletebucketpolicy) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanDeleteGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletegroup) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) | ❌ |
+| [AWS_CanDeleteGroupPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletegrouppolicy) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) | ❌ |
+| [AWS_CanDeleteLambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletelambdafunction) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ❌ |
+| [AWS_CanDeleteLoginProfile](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteloginprofile) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteOIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteoidcprovider) | [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider) | ❌ |
+| [AWS_CanDeleteObject](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteobject) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_CanDeleteParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteparameter) | [AWS_SSMParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ssmparameter) | ❌ |
+| [AWS_CanDeleteRole](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleterole) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanDeleteRolePermissionsBoundary](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleterolepermissionsboundary) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanDeleteRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleterolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanDeleteSAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletesamlprovider) | [AWS_SAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_samlprovider) | ❌ |
+| [AWS_CanDeleteSSHPublicKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletesshpublickey) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteServiceSpecificCredential](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteservicespecificcredential) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteUser](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteuser) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteUserPermissionsBoundary](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteuserpermissionsboundary) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteUserPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeleteuserpolicy) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDeleteVirtualMFADevice](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candeletevirtualmfadevice) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDetachGroupPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candetachgrouppolicy) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) | ❌ |
+| [AWS_CanDetachRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candetachrolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanDetachUserPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candetachuserpolicy) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanDisableKMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candisablekmskey) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanDisassociateIAMInstanceProfile](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_candisassociateiaminstanceprofile) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ❌ |
+| [AWS_CanEnableMFADevice](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canenablemfadevice) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanEncryptKMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canencryptkmskey) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanExecuteCloudFormationChangeSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canexecutecloudformationchangeset) | [AWS_CloudFormationStack](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstack) | ✅ |
+| [AWS_CanGenerateKMSDataKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangeneratekmsdatakey) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanGetBucketACL](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetbucketacl) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanGetBucketPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetbucketpolicy) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanGetObject](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetobject) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_CanGetObjectACL](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetobjectacl) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_CanGetSSMParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetssmparameter) | [AWS_SSMParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ssmparameter) | ✅ |
+| [AWS_CanGetPasswordData](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetpassworddata) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ❌ |
+| [AWS_CanGetSessionToken](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cangetsessiontoken) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanInvokeLambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_caninvokelambdafunction) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ❌ |
+| [AWS_CanListAllMyBuckets](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canlistallmybuckets) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanListBucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canlistbucket) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanListKMSKeys](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canlistkmskeys) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanModifyEC2InstanceAttribute](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canmodifyec2instanceattribute) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ✅ |
+| [AWS_CanModifyKMSKeyPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canmodifykmskeypolicy) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanPassRoleToService](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroletoservice) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ✅ |
+| [AWS_CanPassRoleViaCloudFormation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaCloudFormationStackSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformationstackset) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaCloudFormationStackSetUpdate](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformationstacksetupdate) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaCloudFormationUpdate](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviacloudformationupdate) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaEC2](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaec2) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaEC2Association](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaec2association) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaEC2SpotInstances](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaec2spotinstances) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaEKSNodeGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviaeksnodegroup) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaLambda](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassrolevialambda) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaLambdaUpdate](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassrolevialambdaupdate) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaSSMAssociation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviassmassociation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaSSMAssociationExisting](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviassmassociationexisting) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPassRoleViaSSMAutomation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canpassroleviassmautomation) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPutAccountPublicAccessBlock](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputaccountpublicaccessblock) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanPutBucketACL](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputbucketacl) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanPutBucketOwnershipControls](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputbucketownershipcontrols) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanPutBucketPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputbucketpolicy) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanPutBucketPublicAccessBlock](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputbucketpublicaccessblock) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_CanPutGroupPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputgrouppolicy) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) | ❌ |
+| [AWS_CanPutObject](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputobject) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_CanPutObjectACL](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputobjectacl) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_CanPutParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputparameter) | [AWS_SSMParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ssmparameter) | ❌ |
+| [AWS_CanPutRolePermissionsBoundary](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputrolepermissionsboundary) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPutRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputrolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanPutRolePolicyWildcard](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputrolepolicywildcard) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanPutUserPermissionsBoundary](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputuserpermissionsboundary) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanPutUserPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canputuserpolicy) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanRemoveClientIDFromOIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canremoveclientidfromoidcprovider) | [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider) | ❌ |
+| [AWS_CanRemoveLambdaPermission](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canremovelambdapermission) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ❌ |
+| [AWS_CanRemoveUserFromGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canremoveuserfromgroup) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) | ❌ |
+| [AWS_CanReplaceIAMInstanceProfileAssociation](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canreplaceiaminstanceprofileassociation) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ❌ |
+| [AWS_CanRequestSpotInstances](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canrequestspotinstances) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanResetServiceSpecificCredential](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canresetservicespecificcredential) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanResyncMFADevice](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canresyncmfadevice) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanRunInstances](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canruninstances) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanScheduleKMSKeyDeletion](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canschedulekmskeydeletion) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanSelfGrantKMSOps](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canselfgrantkmsops) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_CanSetDefaultPolicyVersion](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_cansetdefaultpolicyversion) | [AWS_Policy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_policy) | ❌ |
+| [AWS_CanStartSSMAutomationExecution](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canstartssmautomationexecution) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ❌ |
+| [AWS_CanTerminateInstances](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canterminateinstances) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ❌ |
+| [AWS_CanUpdateAccessKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateaccesskey) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanUpdateAssumeRolePolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateassumerolepolicy) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_CanUpdateAssumeRolePolicyAndAssume](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateassumerolepolicyandassume) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ✅ |
+| [AWS_CanUpdateCloudFormationStack](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdatecloudformationstack) | [AWS_CloudFormationStack](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstack) | ✅ |
+| [AWS_CanUpdateCloudFormationStackSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdatecloudformationstackset) | [AWS_CloudFormationStackSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstackset) | ❌ |
+| [AWS_CanUpdateLambdaCode](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdatelambdacode) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ✅ |
+| [AWS_CanUpdateLambdaConfiguration](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdatelambdaconfiguration) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ✅ |
+| [AWS_CanUpdateLambdaURLConfig](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdatelambdaurlconfig) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ❌ |
+| [AWS_CanUpdateLoginProfile](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateloginprofile) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ✅ |
+| [AWS_CanUpdateOIDCProviderThumbprint](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateoidcproviderthumbprint) | [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider) | ✅ |
+| [AWS_CanUpdateOtherPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateotherpolicy) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ✅ |
+| [AWS_CanUpdateSAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdatesamlprovider) | [AWS_SAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_samlprovider) | ✅ |
+| [AWS_CanUpdateSSHPublicKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdatesshpublickey) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_CanUpdateSelfPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canupdateselfpolicy) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | ✅ |
+| [AWS_CanUploadSSHPublicKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_canuploadsshpublickey) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_EC2CanVolumeSwap](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_ec2canvolumeswap) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ✅ |
+| [AWS_HasPolicy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_haspolicy) | [AWS_Policy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_policy) | ❌ |
+| [AWS_KMSKeyAll](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_kmskeyall) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_KMSKeyRead](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_kmskeyread) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) | ❌ |
+| [AWS_LambdaFunctionAll](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_lambdafunctionall) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ✅ |
+| [AWS_LambdaFunctionWrite](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_lambdafunctionwrite) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) | ✅ |
+| [AWS_S3BucketAll](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_s3bucketall) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ✅ |
+| [AWS_S3BucketRead](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_s3bucketread) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_S3BucketWrite](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_s3bucketwrite) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | ❌ |
+| [AWS_S3ObjectAll](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_s3objectall) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_S3ObjectRead](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_s3objectread) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_S3ObjectWrite](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_s3objectwrite) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) | ❌ |
+| [AWS_SSMCanSendCommand](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_ssmcansendcommand) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ✅ |
+| [AWS_SSMCanStartSession](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_ssmcanstartsession) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) | ✅ |
+| [AWS_TrustedBy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_trustedby) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) | ❌ |
+| [AWS_Trusts](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_trusts) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account), [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) | ❌ |
+| [AWS_TrustsOIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_trustsoidcprovider) | [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider) | ❌ |
+| [AWS_TrustsSAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/edges/aws_trustssamlprovider) | [AWS_SAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_samlprovider) | ❌ |
+
+[AWS schema](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/schema)

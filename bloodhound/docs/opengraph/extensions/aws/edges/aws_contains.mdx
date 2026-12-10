@@ -1,0 +1,90 @@
+---
+title: "AWS_Contains"
+description: "AWS_Contains direction, traversability, and interpretation in the AWS schema."
+---
+
+<img noZoom src="/assets/enterprise-edition-pill-tag.svg" alt="Applies to BloodHound Enterprise only" />
+
+Structural containment (organization contains accounts, account contains principals, buckets, keys, etc.).
+
+## Edge Schema
+
+- Source: [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account), [AWS_Organization](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_organization), [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket)
+- Destination: [AWS_CloudFormationStack](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstack), [AWS_CloudFormationStackSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstackset), [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance), [AWS_EKSCluster](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ekscluster), [AWS_EKSNodeGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_eksnodegroup), [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group), [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey), [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction), [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider), [AWS_Policy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_policy), [AWS_Resource](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_resource), [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role), [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket), [AWS_SAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_samlprovider), [AWS_SSMParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ssmparameter), [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user), [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account), [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object)
+- Traversable: ✅
+
+BloodHound can include this relationship in an Attack Path.
+
+### Endpoint pairs
+
+| Source Node Types | Destination Node Types |
+| --- | --- |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_CloudFormationStack](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstack) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_CloudFormationStackSet](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_cloudformationstackset) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_EC2Instance](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ec2instance) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_EKSCluster](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ekscluster) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_EKSNodeGroup](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_eksnodegroup) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_Group](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_group) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_KMSKey](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_kmskey) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_LambdaFunction](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_lambdafunction) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_OIDCProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_oidcprovider) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_Policy](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_policy) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_Resource](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_resource) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_Role](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_role) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_SAMLProvider](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_samlprovider) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_SSMParameter](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_ssmparameter) |
+| [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) | [AWS_User](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_user) |
+| [AWS_Organization](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_organization) | [AWS_Account](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_account) |
+| [AWS_S3Bucket](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3bucket) | [AWS_S3Object](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/nodes/aws_s3object) |
+
+## Diagram
+
+```mermaid
+graph LR
+    s0["AWS_Account"]
+    s1["AWS_Organization"]
+    s2["AWS_S3Bucket"]
+    t0["AWS_CloudFormationStack"]
+    t1["AWS_CloudFormationStackSet"]
+    t2["AWS_EC2Instance"]
+    t3["AWS_EKSCluster"]
+    t4["AWS_EKSNodeGroup"]
+    t5["AWS_Group"]
+    t6["AWS_KMSKey"]
+    t7["AWS_LambdaFunction"]
+    t8["AWS_OIDCProvider"]
+    t9["AWS_Policy"]
+    t10["AWS_Resource"]
+    t11["AWS_Role"]
+    t12["AWS_S3Bucket"]
+    t13["AWS_SAMLProvider"]
+    t14["AWS_SSMParameter"]
+    t15["AWS_User"]
+    t16["AWS_Account"]
+    t17["AWS_S3Object"]
+    s0 -->|AWS_Contains| t0
+    s0 -->|AWS_Contains| t1
+    s0 -->|AWS_Contains| t2
+    s0 -->|AWS_Contains| t3
+    s0 -->|AWS_Contains| t4
+    s0 -->|AWS_Contains| t5
+    s0 -->|AWS_Contains| t6
+    s0 -->|AWS_Contains| t7
+    s0 -->|AWS_Contains| t8
+    s0 -->|AWS_Contains| t9
+    s0 -->|AWS_Contains| t10
+    s0 -->|AWS_Contains| t11
+    s0 -->|AWS_Contains| t12
+    s0 -->|AWS_Contains| t13
+    s0 -->|AWS_Contains| t14
+    s0 -->|AWS_Contains| t15
+    s1 -->|AWS_Contains| t16
+    s2 -->|AWS_Contains| t17
+```
+
+## Interpretation
+
+The source is a containing organization, account, or bucket. The endpoint table lists actual containment pairs rather than allowing every source kind to contain every destination kind.
+
+[AWS schema](https://github.com/SpecterOps/bloodhound-docs/blob/main//opengraph/extensions/aws/schema)
